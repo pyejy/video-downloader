@@ -1,7 +1,7 @@
-"""界面主题：向 Claude 应用看齐的暖色调浅色 / 深色主题。
+"""界面主题：暖色调浅色 / 深色主题。
 
 - 颜色全部是「令牌」（P['text']、P['surface'] …），样式表和自绘控件都从这里取色，切换深浅色只要重新 apply()。
-- 中文用微软雅黑；英文正文 VDSans、标题 VDSerif（程序自带的开源字体，最接近 Claude 的字体）。
+- 中文用微软雅黑；英文正文 VDSans、标题 VDSerif（程序自带的开源字体）。
 - 带透明度的颜色写成 Qt 的 #AARRGGBB，样式表和 QColor 都认。
 """
 import os
@@ -63,8 +63,8 @@ PLATFORM_COLORS = {
 STATUS_ROLE = {'running': 'brand', 'merging': 'info', 'done': 'ok', 'exists': 'ok', 'failed': 'err',
                'paused': 'text3', 'canceled': 'text4', 'queued': 'text3'}
 
-# 字体和 Claude 应用一样：中文一律用系统黑体（微软雅黑），英文正文用 VDSans、标题用 VDSerif（最接近 Claude 的开源字体）。
-# Claude 的「周一快乐，Moyer」就是中文黑体 + 英文衬线。
+# 字体方案：中文一律用系统黑体（微软雅黑），英文正文用 VDSans、标题用 VDSerif（开源字体）。
+# 问候语等短句采用中文黑体与英文衬线搭配。
 SERIF = 'VDSerif'
 LATIN = 'VDSans'
 SANS = 'Microsoft YaHei UI'

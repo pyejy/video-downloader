@@ -1,4 +1,4 @@
-﻿; 链接解析下载器 安装包（Inno Setup 6）
+; 链接解析下载器 安装包（Inno Setup 6）
 ; 由 打包.bat 调用：ISCC /DAppVersion=x.y.z installer.iss
 ; 先运行 PyInstaller 生成 dist\链接解析下载器，再打成安装包 dist\installer\LinkDownloader-x.y.z-windows-setup.exe
 ;
@@ -18,7 +18,7 @@ AppId={{6F1E3C5A-8B2D-4C7E-9A41-2D5B7E0C9F13}
 AppName={#AppName}
 AppVersion={#AppVersion}
 AppVerName={#AppName} {#AppVersion}
-AppPublisher=MoyerZhang-Claude
+AppPublisher=链接解析下载器
 AppPublisherURL=https://github.com/MoyerZhang-Claude/video-downloader
 AppSupportURL=https://github.com/MoyerZhang-Claude/video-downloader/issues
 AppUpdatesURL=https://github.com/MoyerZhang-Claude/video-downloader/releases

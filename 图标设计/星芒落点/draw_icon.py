@@ -1,7 +1,7 @@
-"""「星芒落点」图标：向 Claude 致敬的原创图标（不是 Anthropic 官方标志）。
+"""「星芒落点」图标：本项目原创的星芒与下载箭头组合。
 
 十道长短不一的陶土橙星芒，正下方那一道长成下载箭头，落到一条「落点」横线上。
-配色取自 Anthropic 品牌色：橙 #d97757、象牙白 #faf9f5、浅灰 #e8e6dc。
+配色：陶土橙 #d97757、象牙白 #faf9f5、浅灰 #e8e6dc。
 
 运行（项目根目录）：.venv\\Scripts\\python.exe 图标设计\\星芒落点\\draw_icon.py
 输出：app/icon.ico、安卓自适应图标（5 档密度 × 背景/前景/单色）、通知栏小图标、预览图。
@@ -311,7 +311,7 @@ def preview(path):
     p.setFont(font(30)); p.setPen(ink)
     p.drawText(QPointF(110, 82), 'SPARK DROP')
     p.setFont(font(15, True)); p.setPen(soft)
-    p.drawText(QPointF(330, 82), '— 星芒落点 · 视频解析下载器 · 向 Claude 致敬的原创图标（非 Anthropic 官方）')
+    p.drawText(QPointF(330, 82), '— 星芒落点 · 视频解析下载器 · 原创图标设计')
     x = 760
     for s in (256, 128, 64, 48, 32, 24, 16):
         p.drawImage(x, 120 + (256 - s), render_tile(s))

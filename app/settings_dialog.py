@@ -1,4 +1,4 @@
-"""设置面板：盖在主窗口上的模态面板（像 Claude 应用的设置），左边分类、右边一行行的选项，改了立即生效。"""
+"""设置面板：盖在主窗口上的模态面板，左边分类、右边一行行的选项，改了立即生效。"""
 import datetime
 import os
 import sys
@@ -676,8 +676,7 @@ class SettingsPanel(ui.Overlay):
         lay.addSpacing(20)
         text = _label('粘贴分享链接就能下载：视频支持 抖音、快手、B站、YouTube、X、TikTok 等上千个网站；'
                       '网盘支持 百度网盘、夸克网盘、123云盘、Mega 的分享。\n\n'
-                      '这个软件的代码几乎全部由 Claude 编写。图标「星芒落点」和界面风格都是向 Claude 应用致敬的原创设计，'
-                      '不是 Anthropic 的官方作品，本项目与 Anthropic 没有任何官方关系。', 'rowDesc', wrap=True)
+                      '本软件的图标「星芒落点」和界面风格均为原创设计。', 'rowDesc', wrap=True)
         text.setStyleSheet('font-size: 13px;')
         lay.addWidget(text)
         self._section(lay, '致谢')

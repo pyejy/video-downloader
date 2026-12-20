@@ -184,7 +184,7 @@ fun App(vm: MainViewModel, activity: ComponentActivity) {
             scrimColor = Color.Transparent,         // 侧边栏占满整个屏幕，不需要遮罩
             drawerContent = {
                 Drawer(vm, page, onNavigate = ::go, onNew = {
-                    vm.newSession()          // 像 Claude 的「新建」：回到首页
+                    vm.newSession()          // 新建：回到首页
                     go("home")
                     runCatching { focus.requestFocus() }
                 }, onSection = openSection, goHome = goHome)
@@ -222,7 +222,7 @@ fun App(vm: MainViewModel, activity: ComponentActivity) {
     }
 }
 
-// ================================================================ 侧边栏（像 Claude 手机版：打开时占满整个屏幕）
+// ================================================================ 侧边栏（打开时占满整个屏幕）
 
 @Composable
 private fun Drawer(vm: MainViewModel, page: String, onNavigate: (String) -> Unit, onNew: () -> Unit,
@@ -395,7 +395,7 @@ private fun ResultList(vm: MainViewModel) {
     }
 }
 
-/** Claude 式输入框：圆角大框，左下「+」和选项胶囊，右下黑色按钮（空着时一键粘贴解析，有字时变成橙色发送箭头）。 */
+/** 圆角大输入框：左下「+」和选项胶囊，右下黑色按钮（空着时一键粘贴解析，有字时变成橙色发送箭头）。 */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun Composer(vm: MainViewModel, focus: FocusRequester) {
@@ -945,7 +945,7 @@ private fun HistoryRow(h: HistoryRecord, vm: MainViewModel, goHome: () -> Unit) 
     Box(Modifier.padding(start = 20.dp, end = 20.dp).fillMaxWidth().height(1.dp).background(P.border))
 }
 
-// ================================================================ 搜索（侧边栏右上角的放大镜，像 Claude 手机版）
+// ================================================================ 搜索（侧边栏右上角的放大镜）
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
@@ -1190,7 +1190,7 @@ private fun SectionDialog(edit: SectionEdit, vm: MainViewModel) {
         onDismiss = { confirmDelete = false })
 }
 
-// ================================================================ 设置页（Claude 手机版设置的样子）
+// ================================================================ 设置页
 
 @Composable
 private fun SettingsScreen(vm: MainViewModel, chooseAvatar: () -> Unit, back: () -> Unit) {
@@ -1294,8 +1294,7 @@ private fun SettingsScreen(vm: MainViewModel, chooseAvatar: () -> Unit, back: ()
                     LIcon(LineIcons.ChevronRight, P.text3, 18.dp)
                 }
             }
-            Text("这个软件的代码几乎全部由 Claude 编写。图标「星芒落点」和界面风格是向 Claude 应用致敬的原创设计，" +
-                "不是 Anthropic 的官方作品，本项目与 Anthropic 没有任何官方关系。",
+            Text("本软件的图标「星芒落点」和界面风格均为原创设计。",
                 fontSize = 12.sp, color = P.text3, lineHeight = 18.sp, modifier = Modifier.padding(horizontal = 6.dp))
             Spacer(Modifier.height(20.dp))
         }

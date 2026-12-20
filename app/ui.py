@@ -1,4 +1,4 @@
-"""Claude 风格的界面组件（全部自绘，颜色取自 theme.P，切换深浅色后自动跟着变）。
+"""界面组件（全部自绘，颜色取自 theme.P，切换深浅色后自动跟着变）。
 
 - Spark：应用标志（星芒 + 下载箭头），解析时会「呼吸」
 - IconButton / Chip / NavItem / SelectButton：图标按钮、胶囊按钮、侧边栏项目、带下拉箭头的文字按钮
@@ -234,7 +234,7 @@ class IconButton(_HoverButton):
 
 
 class Chip(_HoverButton):
-    """胶囊按钮（可带图标）。checkable 时勾选后变成淡橙底、橙色字，像 Claude 输入框里打开的工具。"""
+    """胶囊按钮（可带图标）。checkable 时勾选后变成淡橙底、橙色字。"""
 
     def __init__(self, text, icon=None, checkable=False, tip='', height=32, font_px=13, parent=None):
         super().__init__(parent)
@@ -285,7 +285,7 @@ class Chip(_HoverButton):
 
 
 class SelectButton(_HoverButton):
-    """文字 + 下拉箭头（像 Claude 输入框下方的模型选择）。点击时调用 on_click 弹出菜单。"""
+    """文字 + 下拉箭头（用于输入框下方的选项）。点击时调用 on_click 弹出菜单。"""
 
     def __init__(self, text='', icon=None, tip='', parent=None, font_px=13):
         super().__init__(parent)
@@ -460,7 +460,7 @@ class SideHeader(_HoverButton):
 
 
 class TreeBox(QWidget):
-    """展开的分区：左边一条细竖线，里面是这个分区的视频（像 Claude 侧边栏里展开的项目）。"""
+    """展开的分区：左边一条细竖线，里面是这个分区的视频。"""
 
     def paintEvent(self, e):
         p = QPainter(self)
@@ -544,7 +544,7 @@ class ProgressLine(QWidget):
 
 
 class Toggle(_HoverButton):
-    """开关（Claude 设置页那种）。"""
+    """开关。"""
 
     def __init__(self, checked=False, parent=None):
         super().__init__(parent)
@@ -738,7 +738,7 @@ class _Edit(QPlainTextEdit):
 
 
 class Composer(QWidget):
-    """Claude 式的大输入框：圆角、柔和投影，左下角「+」和选项胶囊，右下角陶土橙发送按钮。"""
+    """大输入框：圆角、柔和投影，左下角「+」和选项胶囊，右下角陶土橙发送按钮。"""
     submitted = Signal()
     SHADOW = 10
 

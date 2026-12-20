@@ -533,7 +533,7 @@ class ParseRow(QWidget):
 
 
 class AccountButton(ui._HoverButton):
-    """侧边栏左下角：头像 + 名字 + B站状态，点击弹出菜单（像 Claude 的账号菜单）。"""
+    """侧边栏左下角：头像 + 名字 + B站状态，点击弹出菜单。"""
 
     def __init__(self, parent=None):
         super().__init__(parent)
@@ -720,7 +720,7 @@ class MainWindow(CloudMixin, PanMixin, QMainWindow):
         self.nav_new = NavItem('解析新链接', special=True)
         self.nav_new.setCheckable(True)
         self.nav_new.clicked.connect(self._new_parse)
-        self.nav_search = NavItem('搜索', 'search')       # 和 Claude 一样放在「新建」下面
+        self.nav_search = NavItem('搜索', 'search')       # 放在「新建」下面
         self.nav_search.setCheckable(False)
         self.nav_search.setToolTip('搜索下载记录和分区（Ctrl+K）')
         self.nav_search.clicked.connect(self._open_search)
@@ -799,7 +799,7 @@ class MainWindow(CloudMixin, PanMixin, QMainWindow):
         self._place_toast()
 
     def _new_parse(self):
-        """像 Claude 的「新建」：回到首页（问候语 + 居中输入框）。
+        """新建：回到首页（问候语 + 居中输入框）。
         之前的解析结果先留着（首页有「回到刚才的解析结果」），在首页解析新链接时才清掉；下载不受影响。"""
         if (self.rows or self.pan_cards) and not self.fresh:
             self.fresh = True
@@ -839,7 +839,7 @@ class MainWindow(CloudMixin, PanMixin, QMainWindow):
         return n
 
     def _refresh_sidebar(self):
-        """侧边栏的「分区」和「最近下载」（像 Claude 侧边栏的项目和最近对话）。"""
+        """侧边栏的「分区」和「最近下载」。"""
         for box in self.sec_boxes.values():
             self._clear_layout(box)
         self._clear_layout(self.recent_box)
@@ -2870,7 +2870,7 @@ def setup_app(argv):
     app.setStyle('Fusion')
     theme.load_fonts()
     f = QFont()
-    f.setFamilies(theme.ui_families())      # 英文 VDSans，中文微软雅黑（和 Claude 一样）
+    f.setFamilies(theme.ui_families())      # 英文 VDSans，中文微软雅黑
     f.setPixelSize(13)
     f.setHintingPreference(QFont.PreferNoHinting)
     app.setFont(f)

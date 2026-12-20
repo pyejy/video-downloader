@@ -52,7 +52,7 @@ val P: Palette @Composable get() = LocalPalette.current
 
 private val RAYS = floatArrayOf(0.300f, 0.214f, 0.270f, 0.206f, 0.188f, 0f, 0.180f, 0.274f, 0.202f, 0.288f)
 
-/** 应用标志（星芒 + 下载箭头，和图标同一图形）。busy 时星芒依次伸缩、箭头轻点，像 Claude 在「思考」。 */
+/** 应用标志（星芒 + 下载箭头，和图标同一图形）。busy 时星芒依次伸缩、箭头轻点，表示正在解析。 */
 @Composable
 fun Spark(size: Dp, busy: Boolean = false, color: Color = P.brand, modifier: Modifier = Modifier) {
     var t by remember { mutableFloatStateOf(-1f) }
@@ -148,7 +148,7 @@ fun Tag(text: String, bg: Color, fg: Color, onClick: (() -> Unit)? = null) {
             .padding(horizontal = 7.dp, vertical = 2.dp))
 }
 
-/** 主按钮：黑底白字胶囊（深色模式反过来），像 Claude 的「新建会话」 */
+/** 主按钮：黑底白字胶囊（深色模式反过来）。 */
 @Composable
 fun PrimaryButton(text: String, modifier: Modifier = Modifier, icon: ImageVector? = null, enabled: Boolean = true,
                   color: Color? = null, onClick: () -> Unit) {
@@ -234,7 +234,7 @@ fun Avatar(text: String, size: Dp = 36.dp, color: Color = P.accent, image: Image
     }
 }
 
-/** 页面顶栏：返回 + 居中标题 + 右侧操作（Claude 手机版设置页的样子） */
+/** 页面顶栏：返回 + 居中标题 + 右侧操作。 */
 @Composable
 fun TopBar(title: String, onBack: () -> Unit, actions: @Composable RowScope.() -> Unit = {}) {
     Box(Modifier.fillMaxWidth().height(56.dp).padding(horizontal = 6.dp)) {
